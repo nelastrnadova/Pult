@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ location.location }}{% endblock %}
+{% block content %}
+  <h1>{{ location.location }}</h1>
+
+    <div style="display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap;">
+      <a href="{{ url_for('main.add_product_form', loc_id=location.id) }}"
+         class="btn" style="background: green; color: white; padding: 10px 15px; text-decoration: none;">
+        Přidat produkt
+      </a>
+      {% if products %}
+        <a href="{{ url_for('main.remove_product_form', loc_id=location.id) }}"
+           class="btn" style="background: orange; color: white; padding: 10px 15px; text-decoration: none;">
+          Odebrat produkt
+        </a>
+        <a href="{{ url_for('main.search_product', loc_id=location.id) }}"
+           class="btn" style="background: blue; color: white; padding: 10px 15px; text-decoration: none;">
+          🔍 Vyhledat PLU
+        </a>
+      {% endif %}
+    </div>
+
+  <h2>Produkty</h2>
+  {% if products %}
+    <table>
+      <!-- <tr><th>Produkt</th><th>PLU</th><th>Expirace</th></tr> -->
+      {% for lp in products %}
+      <tr>
+        <td data-label="Produkt">{{ lp.product_rel.name }}</td>
+        <td data-label="PLU">{{ lp.product_rel.plu }}</td>
+        <td  data-label="Expirace" style="color: {% if lp.best_by < today %}red{% elif lp.best_by == today %}yellow{% else %}green{% endif %}">
+          {{ lp.best_by }}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>Žádné produkty.</p>
+  {% endif %}
+{% endblock %}

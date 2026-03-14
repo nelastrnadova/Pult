@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Potvrdit - {{ product.name }}{% endblock %}
+{% block content %}
+  <h1>Potvrdit přidání</h1>
+  <div style="background: #f0f0f0; padding: 20px;">
+    <p><strong>Lokace:</strong> {{ location.location }}</p>
+    <p><strong>Produkt:</strong> {{ product.name }}</p>
+    <p><strong>PLU:</strong> {{ product.plu }}</p>
+    <p><strong>Expirace:</strong> {{ best_by }}</p>
+  </div>
+
+  <form method="post" action="{{ url_for('main.save_product', loc_id=location.id, prod_id=product.id) }}">
+    <input type="hidden" name="best_by" value="{{ best_by }}">
+    <button style="background:green;color:white;">OK ✓</button>
+  </form>
+  <a href="{{ url_for('main.my_location', loc_id=location.id) }}">Zrušit</a>
+{% endblock %}

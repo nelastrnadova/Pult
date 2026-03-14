@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+  <h1>Register</h1>
+  <form method="post">
+    <label>Username: <input name="username" required></label>
+    <label>Password: <input type="password" name="password" required minlength="6"></label>
+    <button>Register</button>
+  </form>
+{% endblock %}

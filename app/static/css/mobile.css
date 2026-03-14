@@ -1,0 +1,150 @@
+/* Mobile-first responsive styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-size: 1.4em;
+  margin: 1em 0 0.5em 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 5px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;  /* Prevents zoom on iOS */
+  min-height: 44px;  /* Touch target */
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-green  { background: #28a745; color: white; }
+.btn-blue   { background: #007bff; color: white; }
+.btn-orange { background: #fd7e14; color: white; }
+.btn-red    { background: #dc3545; color: white; }
+.btn-gray   { background: #6c757d; color: white; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #f8f9fa;
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #f8f9fa;
+}
+
+/* Mobile table: stack cards */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  tr {
+    border: 1px solid #ccc;
+    margin-bottom: 1em;
+    padding: 10px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td:before {
+    content: attr(data-label) ": ";
+    position: absolute;
+    left: 6px;
+    width: 45%;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+/* Forms */
+label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 500;
+}
+
+input[type="text"], input[type="date"], input[type="plu"], select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+form {
+  max-width: 500px;
+  margin: 0 auto 2em;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2em;
+  padding: 10px 0;
+  border-bottom: 2px solid #eee;
+}
+
+nav a, nav span {
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* Cards */
+div[style*="background"] {
+  padding: 20px;
+  border-radius: 12px;
+  margin: 15px 0;
+  border-left: 5px solid;
+}
+
+/* Viewport meta (add to base.html) */
+.meta-viewport {
+  display: none; /* Hidden */
+}

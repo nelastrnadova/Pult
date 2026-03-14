@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Přidat produkt - {{ location.location }}{% endblock %}
+{% block content %}
+  <h1>Přidat produkt do {{ location.location }}</h1>
+  <form method="post" action="{{ url_for('main.confirm_product', loc_id=location.id) }}">
+    <label>PLU: <input name="plu" required placeholder="např. PLU001" maxlength="20"></label><br>
+    <label>Expirace: <input type="date" name="best_by" required></label><br>
+    <button>Pokračovat</button>
+    <a href="{{ url_for('main.my_location', loc_id=location.id) }}">Zrušit</a>
+  </form>
+{% endblock %}

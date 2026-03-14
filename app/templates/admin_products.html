@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Admin: Produkty{% endblock %}
+{% block content %}
+  <h1>Správa produktů</h1>
+  <h2>Vytvořit nový</h2>
+  <form method="post">
+    <input type="hidden" name="action" value="create">
+    <label>Název: <input name="name" required></label>
+    <label>PLU: <input name="plu" required maxlength="20"></label>
+    <button>Vytvořit</button>
+  </form>
+
+  <h2>Seznam</h2>
+  <table>
+    <tr><th>ID</th><th>Název</th><th>PLU</th><th>Akce</th></tr>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td><form method="post" style="display:inline;">
+        <input type="hidden" name="action" value="update">
+        <input type="hidden" name="prod_id" value="{{ p.id }}">
+        <input name="name" value="{{ p.name }}" size="15">
+      </form></td>
+      <td><input name="plu" value="{{ p.plu }}" size="10"></td>
+      <td>
+        <form method="post" style="display:inline;" onsubmit="return confirm('Smazat?')">
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="prod_id" value="{{ p.id }}">
+          <button style="background:red;">Smazat</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Moje lokace{% endblock %}
+{% block content %}
+  <h1>Moje lokace: {{ current_user.username }}</h1>
+  {% if user_locs %}
+    <ul>
+    {% for loc in user_locs %}
+      <li><a class="btn" href="{{ url_for('main.my_location', loc_id=loc.id) }}">{{ loc.location }}</a></li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>Žádné lokace. <a class="btn" href="{{ url_for('main.admin_users_locations') }}">Požádejte admina</a>.</p>
+  {% endif %}
+{% endblock %}

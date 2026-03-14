@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Správa lokací{% endblock %}
+{% block content %}
+  <h1>Správa lokací</h1>
+
+  <h2>Vytvořit novou</h2>
+  <form method="post">
+    <input type="hidden" name="action" value="create">
+    <label>Lokace: <input name="location" required placeholder="např. Karlovy Vary"></label>
+    <button>Vytvořit</button>
+  </form>
+
+  <h2>Seznam lokací</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Lokace</th><th>Akce</th></tr>
+    </thead>
+    <tbody>
+    {% for loc in locations %}
+      <tr>
+        <td>{{ loc.id }}</td>
+        <td>
+          <form method="post" style="display:inline;">
+            <input type="hidden" name="action" value="update">
+            <input type="hidden" name="loc_id" value="{{ loc.id }}">
+            <input name="location" value="{{ loc.location }}" size="20">
+            <button>Uložit</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" style="display:inline;"
+                onsubmit="return confirm('Opravdu smazat {{ loc.location }}?')">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="loc_id" value="{{ loc.id }}">
+            <button style="background:red;color:white;">Smazat</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

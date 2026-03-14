@@ -1,0 +1,34 @@
+<!doctype html>
+<title>{% block title %}{% endblock %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ↑ Mobile viewport (CRITICAL) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+<nav>
+  {% if current_user.is_authenticated %}
+    <span>Ahoj, {{ current_user.username }}!</span>
+    <p>
+    <a class="btn" href="{{ url_for('main.locations') }}">Moje lokace</a> |
+    {% if current_user.is_admin %}
+        <a class="btn" href="{{ url_for('main.admin_locations') }}">Správa lokací</a> |
+        <a class="btn" href="{{ url_for('main.admin_users_locations') }}">Přiřazování lokací uživatelům</a> |
+        <a class="btn" href="{{ url_for('main.admin_products') }}">Správa Produktu</a> |
+    {% endif %}
+    <a class="btn" href="{{ url_for('main.logout') }}">Odhlásit</a>
+    </p>
+  {% else %}
+    <a class="btn" href="{{ url_for('main.login') }}">Přihlášení</a>
+    <a class="btn" href="{{ url_for('main.register') }}">Registrace</a>
+  {% endif %}
+</nav>
+<section class="content">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</section>

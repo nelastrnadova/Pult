@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Admin: Přiřazování lokací{% endblock %}
+{% block content %}
+  <h1>Admin: Přiřazování lokací uživatelům</h1>
+
+  {% for user in users %}
+    <h3>{{ user.username }} ({{ user.locations.count() }} lokací)</h3>
+    <table>
+      <tr><th>Vybrané</th><th>Dostupné</th></tr>
+      <tr>
+        <td>
+          <ul>
+          {% for loc in user.locations %}
+            <li>{{ loc.location }}
+              <form method="post" action="{{ url_for('main.admin_unassign_location', user_id=user.id, loc_id=loc.id) }}" style="display:inline;">
+                <button onclick="return confirm('Odebrat?')">✕</button>
+              </form>
+            </li>
+          {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <ul>
+          {% for loc in all_locations if loc not in user.locations %}
+            <li>{{ loc.location }}
+              <form method="post" action="{{ url_for('main.admin_assign_location', user_id=user.id, loc_id=loc.id) }}" style="display:inline;">
+                <button>✓ Přidat</button>
+              </form>
+            </li>
+          {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  {% endfor %}
+{% endblock %}
