@@ -148,3 +148,8 @@ div[style*="background"] {
 .meta-viewport {
   display: none; /* Hidden */
 }
+@media (max-width: 768px) {
+  .hide_on_mobile {
+    display: none !important;  /* Hide on phone/tablet */
+  }
+}

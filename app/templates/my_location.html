@@ -23,7 +23,7 @@
   <h2>Produkty</h2>
   {% if products %}
     <table>
-      <!-- <tr><th>Produkt</th><th>PLU</th><th>Expirace</th></tr> -->
+      <tr class="hide_on_mobile"><th>Produkt</th><th>PLU</th><th>Expirace</th></tr>
       {% for lp in products %}
       <tr>
         <td data-label="Produkt">{{ lp.product_rel.name }}</td>
